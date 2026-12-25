@@ -7,18 +7,16 @@ This project is a personal AI assistant that uses my laptop's hardware instead o
 **No internet after setup. No subscriptions. Just my laptop.**
 
 If a nuclear apocalypse takes down the internet, at least I'll still have my AI.  
-(Assuming I have electricity.)
+Assuming we still having electricity ;)
 
 ## Screenshots
 
 ### Home screen
 
-![Rimwai AI home screen](screenshots/home.webp)
-
+![Rimwai AI home screen](home.webp)
 ### A conversation with my local AI
 
-![Rimwai AI chat](screenshots/chat.webp)
-
+![Rimwai AI chat](chat.webp)
 ---
 
 Built with Python, HTML, CSS, JavaScript, and a little help from AI.
