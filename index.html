@@ -1,0 +1,131 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Rimwai • Local AI</title><link rel="icon" href="data:,">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#101119;color:#f4f3ff;font:15px "Segoe UI",Arial,sans-serif;display:flex;height:100dvh;--muted:#aaaabd;--line:#2c2d3b;--violet:#b6a4ff}button,input,textarea,select{font:inherit;color:inherit}button{cursor:pointer;background:none;border:0;display:inline-flex;align-items:center;gap:10px;padding:10px;border-radius:11px;transition:.18s}button:hover,.active{background:#262735}button:disabled{opacity:.48;cursor:default}svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round;flex:none}
+aside{width:255px;background:#0b0c12;border-right:1px solid #23232e;display:flex;flex-direction:column;padding:24px 16px 16px;flex:none}body.closed aside{display:none}#brand{font-size:21px;letter-spacing:-.7px;font-weight:650;display:flex;align-items:center;gap:11px;padding:0 9px 29px}#brand svg{color:var(--violet);width:32px;height:32px}#new{background:#252138;border:1px solid #403757;color:#ddd5ff;font-weight:600;padding:13px}#new:hover{background:#372f50}.sub{color:#9292a7;font-size:12px;margin:27px 10px 11px}#list{flex:1;overflow:auto}.row{display:flex;align-items:center;border-radius:10px;margin-bottom:3px}.row button:first-child{flex:1;min-width:0;font-size:14px}.row span{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}.row button:last-child{color:var(--muted);padding:8px}.row svg{width:16px}#profile{border-top:1px solid var(--line);padding:18px 7px 0;display:flex;align-items:center;gap:11px;font-size:14px}#profile b{padding:9px 12px;background:#38334e;color:#d5caff;border-radius:50%}#profile button{margin-left:auto}
+main{min-width:0;flex:1;display:flex;flex-direction:column;background:radial-gradient(ellipse at 51% 34%,#19182c 0%,transparent 57%)}header{display:flex;align-items:center;gap:11px;padding:15px 23px}header strong{font-size:14px}#status{font-size:12px;margin-left:auto;color:#bbbccd;gap:7px}#status:before{content:"";width:7px;height:7px;background:#f2b661;border-radius:100%}#status.ok:before{background:#75e2ba;box-shadow:0 0 10px #75e2ba66}
+#scroll{flex:1;overflow:auto;scrollbar-color:#434354 transparent}#scroll.empty{display:flex;align-items:center}#welcome{width:100%;text-align:center;padding:12px 18px 28px}canvas{width:min(100%,700px);height:clamp(90px,20vh,200px);display:block;margin:auto}h1{font-size:clamp(33px,4vw,54px);letter-spacing:-2px;font-weight:550;margin:4px 0 9px}h1 span{background:linear-gradient(110deg,#9acbff,#b9a4ff,#eba9e6);background-clip:text;color:transparent}#welcome p{font-size:19px;margin:0;color:#bab9cc}#suggest{display:flex;justify-content:center;gap:10px;margin:30px auto 0;flex-wrap:wrap}#suggest button{border:1px solid #333344;color:#e0deed;background:#1b1c29;font-size:14px;padding:13px 17px;border-radius:24px}#suggest button:hover{background:#29283b;border-color:#8271ab}#suggest svg{color:#c0acff}
+#thread,footer{width:min(820px,94%);margin:0 auto}#thread{padding:25px 8px}footer{padding:12px 0 20px}#box{background:#1b1c27;border:1px solid #404151;border-radius:23px;padding:15px;box-shadow:0 12px 38px #0002}#box:focus-within{border-color:#9382c9}textarea{resize:vertical;background:none;border:0;padding:6px;outline:none;width:100%;line-height:1.6}#q{resize:none;max-height:150px;display:block;font-size:16px}::placeholder{color:#9999ad}.tools{display:flex;align-items:center;margin-top:9px;gap:5px}.tools button{color:#c1c1d1;font-size:13px}.tools .on{color:#cbbeff;background:#353048}#send{margin-left:auto;border-radius:50%;background:#bcacff;color:#181127;padding:12px}#send:hover{background:#dbd1ff}#note{text-align:center;font-size:12px;margin-top:12px;color:#9494aa}#attached{color:#c9bcff;font-size:13px;max-width:100%;overflow-wrap:anywhere}#error{color:#ffb0b0;font-size:14px;overflow-wrap:anywhere;padding:6px;max-height:100px;overflow:auto}
+.me,.reply{line-height:1.8;overflow-wrap:anywhere;white-space:pre-wrap;font-size:16px}.me{margin:10px 0 25px auto;background:#312c47;border-radius:19px 19px 5px 19px;padding:12px 19px;width:fit-content;max-width:88%}.reply{padding:8px 2px}pre{white-space:pre;overflow:auto;background:#090a11;padding:14px;border-radius:12px;font-size:14px}small{color:var(--muted);font-size:12px}.meta{display:flex;align-items:center;gap:8px;margin-bottom:30px}.meta svg{width:16px}dialog{color:inherit;background:#1b1b29;border:1px solid #404055;border-radius:22px;padding:24px;width:min(430px,95vw)}dialog::backdrop{background:#02030a99;backdrop-filter:blur(5px)}h2{margin:0 0 24px}dialog label{display:block;margin:15px 0;color:#c7c7da}dialog textarea,select{border:1px solid #434359;border-radius:9px;background:#11121c;padding:10px;width:100%;margin-top:10px}input{accent-color:#beaaff}input[type=range]{width:100%}dialog button{background:#39334f;margin-top:12px}button:focus-visible{outline:2px solid #bbb0ff}[hidden]{display:none!important}
+@media(max-width:760px){aside{position:fixed;inset:0 auto 0 0;z-index:3;box-shadow:0 0 0 100vw #050511ad}header{padding:9px;gap:2px}header strong{font-size:13px}#suggest{gap:5px;margin-top:18px}#suggest button{font-size:13px;padding:9px}#welcome{padding:6px}#welcome p{font-size:16px}#status{font-size:11px}footer{padding-bottom:10px}#box{padding:10px}canvas{height:110px}}
+
+:root{color-scheme:dark}
+body{background:#252d29;color:#e6ddc8;--muted:#b9b7a7;--line:#454d40;--gold:#c4a46e;--serif:Cinzel,Georgia,"Times New Roman",serif}
+aside{background:linear-gradient(145deg,#202922,#1b231f 45%);border-color:#42493c;padding:26px 18px 18px}
+#brand{font:500 21px var(--serif);letter-spacing:3px;color:#dfc696;padding:0 6px 24px;border-bottom:1px solid var(--line);margin-bottom:20px}
+#brand svg{width:45px;height:32px;color:var(--gold)}
+#new,#suggest button{background:#344238;color:#ece1c9;border:1px solid #586251;font-weight:400;border-radius:10px}
+#new:hover,#suggest button:hover,.tools .on{background:#475440;border-color:var(--gold);color:#ffe2a6}
+#new svg,#suggest svg,#profile button,.tools button,#config,#settings svg{color:var(--gold)}
+.sub{text-transform:uppercase;font-size:10px;letter-spacing:1.8px;color:#afa58f}
+button:hover,.active{background:#334036}#profile b{font:18px var(--serif);border:1px solid #957d51;background:transparent;color:var(--gold)}
+main{background:radial-gradient(ellipse at 50% 40%,#374436 0,transparent 55%),linear-gradient(130deg,#29332e,#252d29 70%,#222a25)}
+header{border-bottom:1px solid #c4a46e29}#status{color:#dbcfb7}#status.ok:before{background:#a4ce92;box-shadow:0 0 8px #a4ce9255}
+#scroll{scrollbar-color:#666750 transparent}
+#scroll.empty{align-items:safe center}
+.seal{display:block;margin:0 auto;width:min(100%,570px);height:clamp(114px,24vh,205px);color:#d1b27b;stroke:none}
+.dust circle{opacity:.55;animation:glimmer 6s ease-in-out infinite}
+@keyframes glimmer{0%,100%{opacity:.12}50%{opacity:.83;transform:translateY(-7px)}}
+@media(prefers-reduced-motion:reduce){.dust circle{animation:none}}
+h1,h2{font-family:var(--serif);font-weight:400}h1{font-size:clamp(33px,4.25vw,60px);letter-spacing:-1.4px;margin:0 0 6px;color:#f0e5cf}
+#welcome p{font:italic 17px "Crimson Pro",Georgia,serif;color:#ceb996;letter-spacing:.3px}
+#suggest button{background:#343f35cc;border-color:#59604e;padding:12px 21px}
+#box{background:#303a32;border-color:#796b50;box-shadow:0 10px 35px #10191444,inset 0 1px #d9ba7f17}
+#box:focus-within{border-color:var(--gold)}#attached,#note,::placeholder{color:#b7b3a0}
+#note{font:13px Georgia,serif;letter-spacing:1px}#think{margin-left:auto}#think svg{height:25px;width:25px}
+#send{margin-left:5px;background:#c4a46e;color:#202a22}#send:hover{background:#e2c28c}
+.me,dialog button{background:#415242}pre,code{font-family:"JetBrains Mono",Consolas,monospace}pre{background:#161e19;color:#e5dcbd;border:1px solid #52604d}
+dialog{background:#28342c;border-color:#77684c}dialog label{color:#ded8c5}dialog textarea,select{background:#1c251f;border-color:#626551}input{accent-color:var(--gold)}button:focus-visible{outline-color:var(--gold)}
+@media(max-width:760px){#suggest button{padding:9px 11px;gap:5px}.seal{height:130px}#welcome p{font-size:15px}}
+@media(max-height:610px){.seal{height:86px}#suggest{margin-top:14px}#welcome{padding:6px}h1{font-size:32px}}
+</style>
+<body>
+<aside><div id="brand"><svg viewBox="0 0 128 74"><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="36" cy="46" r="22"/><circle cx="92" cy="46" r="22"/><path d="M58 42Q64 35 70 42M14 41l-6-4m106 4 6-4M34 2l-8 10h8l-6 9"/></g></svg>RIMWAI</div>
+<button id="new" data-i="plus">New chat</button><div class="sub">Recent chats</div><div id="list"></div>
+<button id="settings" data-i="tune">Settings</button><div id="profile"><b>R</b>Rimwai<button id="hide" title="Close sidebar" data-i="panel"></button></div></aside>
+<main><header><button id="menu" title="Toggle sidebar" data-i="panel"></button><strong>Qwen 3.5 4B</strong><button title="Check Bionic" id="status">Connecting</button><button id="config" title="Model settings" data-i="tune"></button></header>
+<section id="scroll"><div id="welcome"><svg class="seal" viewBox="0 0 600 210" aria-hidden="true">
+<g fill="none" stroke="currentColor" stroke-width="1" opacity=".42">
+<path d="M66 180H534M144 186H456M213 192H387M194 180V119Q194 51 300 7Q406 51 406 119V180M202 180V119Q202 55 300 16Q398 55 398 119V180M213 180V125Q213 65 300 28Q387 65 387 125V180"/>
+<path id="lancet" d="M117 180V150Q117 113 155 87Q194 113 194 150M126 180V150Q126 116 155 98Q185 116 185 150V180M155 98V180M126 163Q126 146 141 133Q155 146 155 163Q155 146 170 133Q185 146 185 163M110 180V125M106 126h8M109 120l1-10 2 10M187 120h32M187 125h32M191 130h25M187 174h32M189 170h28M194 109Q194 64 174 51Q194 55 204 76"/>
+<use href="#lancet" transform="translate(600 0) scale(-1 1)"/>
+<path d="M300 29V46M300 7V0M35 153H90M510 153H565M80 145h16m408 0h16"/>
+</g><g fill="currentColor" class="dust"><circle cx="266" cy="92" r="0.61" style="animation-delay:-0.0s"/><circle cx="430" cy="137" r="0.66" style="animation-delay:-0.61s"/><circle cx="93" cy="20" r="0.92" style="animation-delay:-1.22s"/><circle cx="321" cy="30" r="0.73" style="animation-delay:-1.83s"/><circle cx="574" cy="107" r="0.79" style="animation-delay:-2.44s"/><circle cx="201" cy="42" r="0.77" style="animation-delay:-3.05s"/><circle cx="51" cy="179" r="1.35" style="animation-delay:-3.66s"/><circle cx="303" cy="64" r="0.67" style="animation-delay:-4.27s"/><circle cx="321" cy="175" r="1.41" style="animation-delay:-4.88s"/><circle cx="406" cy="37" r="1.39" style="animation-delay:-5.49s"/><circle cx="370" cy="186" r="0.91" style="animation-delay:-6.1s"/><circle cx="279" cy="60" r="0.76" style="animation-delay:-6.71s"/><circle cx="311" cy="37" r="1.49" style="animation-delay:-7.32s"/><circle cx="332" cy="16" r="1.45" style="animation-delay:-7.93s"/><circle cx="344" cy="145" r="0.70" style="animation-delay:-8.54s"/><circle cx="458" cy="168" r="0.80" style="animation-delay:-9.15s"/><circle cx="487" cy="56" r="0.74" style="animation-delay:-9.76s"/><circle cx="290" cy="26" r="0.59" style="animation-delay:-10.37s"/><circle cx="498" cy="175" r="1.55" style="animation-delay:-10.98s"/><circle cx="556" cy="151" r="1.18" style="animation-delay:-11.59s"/><circle cx="376" cy="52" r="1.55" style="animation-delay:-12.2s"/><circle cx="225" cy="32" r="0.93" style="animation-delay:-12.81s"/><circle cx="232" cy="177" r="1.16" style="animation-delay:-13.42s"/><circle cx="307" cy="62" r="0.87" style="animation-delay:-14.03s"/><circle cx="353" cy="177" r="1.09" style="animation-delay:-14.64s"/><circle cx="356" cy="40" r="1.38" style="animation-delay:-15.25s"/><circle cx="259" cy="86" r="1.30" style="animation-delay:-15.86s"/><circle cx="268" cy="46" r="0.85" style="animation-delay:-16.47s"/><circle cx="206" cy="89" r="0.98" style="animation-delay:-17.08s"/><circle cx="68" cy="106" r="1.23" style="animation-delay:-17.69s"/><circle cx="317" cy="187" r="1.51" style="animation-delay:-18.3s"/><circle cx="43" cy="97" r="0.80" style="animation-delay:-18.91s"/><circle cx="181" cy="181" r="0.93" style="animation-delay:-19.52s"/><circle cx="104" cy="90" r="1.15" style="animation-delay:-20.13s"/><circle cx="479" cy="89" r="0.64" style="animation-delay:-20.74s"/><circle cx="415" cy="168" r="1.51" style="animation-delay:-21.349999999999998s"/><circle cx="364" cy="161" r="0.51" style="animation-delay:-21.96s"/><circle cx="70" cy="131" r="0.68" style="animation-delay:-22.57s"/><circle cx="396" cy="89" r="1.10" style="animation-delay:-23.18s"/><circle cx="474" cy="68" r="0.95" style="animation-delay:-23.79s"/><circle cx="237" cy="44" r="0.56" style="animation-delay:-24.4s"/><circle cx="81" cy="58" r="1.13" style="animation-delay:-25.009999999999998s"/></g>
+<path fill="currentColor" d="M300 39l2 10 8 2-8 2-2 9-2-9-8-2 8-2zM102 151l3 3-3 3-3-3zM498 151l3 3-3 3-3-3z"/>
+<g transform="translate(227 67) scale(1.14)"><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="36" cy="46" r="22"/><circle cx="92" cy="46" r="22"/><path d="M58 42Q64 35 70 42M14 41l-6-4m106 4 6-4M34 2l-8 10h8l-6 9"/></g></g></svg><h1>Welcome, Rimwai.</h1><p>Welcome back to Hogwarts.</p>
+<div id="suggest"><button data-i="code">Code</button><button data-i="book">Study</button><button data-i="page">Research</button></div></div><div id="thread"></div></section>
+<footer><div id="error" role="alert" hidden></div><div id="box"><div id="attached"></div><textarea dir="auto" id="q" rows="2" maxlength="3000" placeholder="Ask anything…" aria-label="Message"></textarea><div class="tools"><button id="attach" title="Attach TXT, MD, CSV or PDF" data-i="clip" aria-label="Attach file"></button><input id="file" type="file" hidden accept=".txt,.md,.csv,.pdf"><button id="think" title="Reasoning" aria-label="Reasoning" aria-pressed="false"><svg viewBox="0 0 36 36"><path d="M18 3 34 32H2ZM18 3V32"/><circle cx="18" cy="22.6" r="9.4"/></svg></button><button id="send" title="Send" data-i="arrow"></button></div></div><div id="note">Private &nbsp; · &nbsp; Local &nbsp; · &nbsp; Offline</div></footer></main>
+<dialog id="prefs"><h2>Model settings</h2><label>System prompt<textarea id="promptBox" dir="auto" rows="5" maxlength="1500">Answer in the user's language. Be clear and concise. If information is missing, ask instead of guessing.</textarea></label>
+<label>Temperature · <output id="value">0.3</output><input id="temp" type="range" min="0" max="1" step=".1" value=".3"></label>
+<label>Maximum output tokens<select id="limit"><option>150</option><option selected>500</option><option>1024</option><option>2048</option></select></label>
+<label><input type="checkbox" id="remember" checked> Save chats on this computer</label>
+<small>Turning this off erases saved chats from this browser. Attachments stay in memory only. Bionic has separate logs.</small><br><button id="done">Done</button></dialog>
+<script>
+const $=s=>document.querySelector('#'+s), icons={book:'M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14',
+logo:'M12 2 2 8l10 6 10-6z M2 12l10 6 10-6 M2 16l10 6 10-6',plus:'M12 4v16M4 12h16',panel:'M3 4h18v16H3z M9 4v16',page:'M5 3h10l4 4v14H5z M14 3v5h5M8 12h8M8 16h6',code:'m7 7-5 5 5 5M17 7l5 5-5 5M14 4l-4 16',bulb:'M9 17c0-4-4-4-4-9a7 7 0 0 1 14 0c0 5-4 5-4 9zM10 21h4',clip:'M20 11 11 20a6 6 0 0 1-8-9l9-9a4 4 0 0 1 6 6L9 17a2 2 0 0 1-3-3l8-8',arrow:'M12 20V4M5 11l7-7 7 7',tune:'M3 7h8m4 0h6M3 17h3m4 0h11M11 5h4v4h-4zM6 15h4v4H6z',del:'M4 6h16M9 6V3h6v3M6 6l1 15h10l1-15M10 10v7m4-7v7',copy:'M8 8h12v13H8zM4 16V3h12'};
+function icon(n){return '<svg viewBox="0 0 24 24"><path d="'+icons[n]+'"/></svg>'}
+document.querySelectorAll('[data-i]').forEach(b=>b.insertAdjacentHTML('afterbegin',icon(b.dataset.i)))
+const phone=()=>innerWidth<=760,closeMenu=()=>document.body.classList.add('closed')
+if(phone())closeMenu()
+$('hide').onclick=closeMenu
+$('menu').onclick=()=>document.body.classList.toggle('closed')
+document.querySelector('main').addEventListener('click',e=>{if(phone()&&!e.target.closest('#menu'))closeMenu()})
+function error(t=''){$('error').hidden=!t;$('error').textContent=t}
+async function api(path,body=''){
+ const r=await fetch('/'+path,{method:'POST',headers:{'X-Rimwai':'__KEY__'},body})
+ const data=await r.json();if(!r.ok)throw Error(data.error);return data
+}
+async function check(){let b=$('status');b.className='';try{let d=await api('status');b.textContent=d.ready?'Local':'Model missing';if(d.ready)b.className='ok'}catch{b.textContent='Bionic offline'}}
+$('status').onclick=check;check()
+let chats=[],active,busy=false,doc=null,think=false
+const key='rimwai.v1'
+try{let saved=JSON.parse(localStorage.getItem(key)||'{}');chats=saved.chats||[];for(let k of ['temp','limit','promptBox'])if(saved[k]!=null)$(k).value=saved[k];$('remember').checked=saved.keep!==false}catch{error('Storage unavailable')}
+function save(){try{localStorage.setItem(key,JSON.stringify({chats:$('remember').checked?chats.filter(a=>a.length):[],temp:$('temp').value,limit:$('limit').value,promptBox:$('promptBox').value,keep:$('remember').checked}))}catch{error('Could not save chats. Browser storage full or unavailable.')}}
+$('config').onclick=$('settings').onclick=()=>$('prefs').showModal()
+$('prefs').onclose=save;$('done').onclick=()=>$('prefs').close()
+$('temp').oninput=()=>$('value').textContent=$('temp').value;$('temp').oninput()
+$('think').onclick=()=>{think=!think;$('think').classList.toggle('on',think);$('think').setAttribute('aria-pressed',think)}
+function add(el,tag,text='',cls=''){let b=document.createElement(tag);b.className=cls;b.textContent=text;el.append(b);return b}
+function choose(a){if(busy)return;active=a;$('q').value='';attachment(null);error();render();if(phone())closeMenu();$('q').focus()}
+$('new').onclick=()=>choose([])
+function render(){
+ $('list').replaceChildren()
+ for(const a of chats){if(!a.length)continue
+ let row=add($('list'),'div','',a===active?'row active':'row'),b=add(row,'button')
+ b.innerHTML=icon('page');add(b,'span',a[0].q).dir='auto';b.onclick=()=>choose(a)
+ let del=add(row,'button');del.innerHTML=icon('del');del.title='Delete chat'
+ del.onclick=()=>{if(!busy&&confirm('حذف هذه المحادثة؟')){chats=chats.filter(x=>x!==a);save();if(a===active)choose([]);else render()}}}
+ let t=$('thread'),empty=!active.length&&!busy;t.replaceChildren();$('welcome').hidden=!empty;t.hidden=empty;$('scroll').classList.toggle('empty',empty)
+ for(const x of active){
+ add(t,'div',(x.file?'📎 '+x.file+'\n':'')+x.q,'me').dir='auto'
+ if(x.a==null){add(t,'small','Qwen · جاري توليد الرد…');continue}
+ let reply=add(t,'div','','reply');reply.dir='auto'
+ x.a.split(String.fromCharCode(96).repeat(3)).forEach((block,i)=>{
+ if(i%2){add(reply,'pre',block.replace(/^[a-zA-Z0-9+#-]*\n/,'')).dir='ltr'}
+ else block.split(/(\*\*[^*]+\*\*)/g).forEach((s,j)=>add(reply,j%2?'strong':'span',j%2?s.slice(2,-2):s))})
+ let m=add(t,'div','','meta'),copy=add(m,'button');copy.title='Copy answer';copy.innerHTML=icon('copy')
+ copy.onclick=async()=>{try{await navigator.clipboard.writeText(x.a);copy.textContent='Copied'}catch{copy.textContent='Select text to copy'}}
+ let s=x.stats||{};add(m,'small',(s.input_tokens??'–')+' in · '+(s.total_output_tokens??'–')+' out · '+Number(s.tokens_per_second||0).toFixed(1)+' tok/s')}
+ $('scroll').scrollTop=$('scroll').scrollHeight
+}
+function attachment(f){doc=f;let a=$('attached');a.replaceChildren();if(f){a.textContent=f.name+' · '+f.text.length;let remove=add(a,'button','×');remove.onclick=()=>attachment(null)}}
+function lock(v){busy=v;for(let k of ['send','attach','new','think','q'])$(k).disabled=v;$('suggest').inert=v}
+$('attach').onclick=()=>$('file').click()
+$('file').onchange=async e=>{let f=e.target.files[0];if(!f)return;e.target.value='';lock(true);error();attachment(null)
+ try{if(f.size>5000000)throw Error('الحد الأقصى 5 MB')
+ let text=/\.pdf$/i.test(f.name)?(await api('pdf',f)).text:await f.text()
+ if(!text.trim())throw Error('الملف فارغ')
+ if(text.length>12000)throw Error('الملف أطول من 12,000 حرف. ارفع جزءًا أصغر.')
+ attachment({name:f.name,text})}catch(ex){error(ex.message)}finally{lock(false);$('q').focus()}}
+document.querySelectorAll('#suggest button').forEach((b,i)=>b.onclick=()=>{$('q').value=['راجع الكود التالي واشرح كيف أحسّنه:\n','اشرحلي بمثال بسيط فكرة ','لخّص أهم الأفكار من الملف المرفق وحدد النقاط اللي تحتاج بحث إضافي.'][i];$('q').focus();if(i===2)$('file').click()})
+async function send(){
+ let q=$('q').value.trim();if(!q||busy)return
+ let pair={q,file:doc?.name};active.push(pair);lock(true);error();$('q').value='';$('q').style.height='';render()
+ try{
+ let r=await api('chat',JSON.stringify({question:q,doc:doc?.text||'',history:active.slice(0,-1).map(x=>({user:x.q,assistant:x.a})),system:$('promptBox').value,temp:$('temp').value,limit:$('limit').value,think}))
+ pair.a=r.text;pair.stats=r.stats;chats=[active,...chats.filter(a=>a!==active)];save()
+ }catch(ex){active.pop();$('q').value=q;error(ex.message)}finally{lock(false);render();$('q').focus();check()}
+}
+$('q').oninput=e=>{e.target.style.height='auto';e.target.style.height=e.target.scrollHeight+'px'}
+$('q').onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();send()}}
+$('send').onclick=send;choose([])
+</script></body></html>
