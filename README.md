@@ -19,6 +19,6 @@ Assuming we still having electricity ;)
 ![Rimwai AI chat](chat.webp)
 ---
 
-Built with Python, HTML, CSS, JavaScript, and a little help from AI.
+Built with Python, HTML, CSS, JavaScript.
 
 My journey into the world of AI has officially begun.
